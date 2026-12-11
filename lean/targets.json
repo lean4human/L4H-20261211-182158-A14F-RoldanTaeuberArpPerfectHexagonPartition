@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182158-A14F-RoldanTaeuberArpPerfectHexagonPartition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $n$ such that the regular hexagon $\\operatorname{hex}(n)$ can be partitioned into $r$ pairwise noncongruent convex polyiamonds of equal area for some integer $r\\ge 2$? Give such a partition or prove that no such partition exists for any $n\\ge 1$.",
+          "title": "Does a perfect Sophie Taeuber-Arp partition exist?",
+          "value": "The question asks whether exact equality of area is compatible with pairwise noncongruence in a convex dissection of a regular triangular-lattice hexagon, allowing every positive integer side length and every finite piece count of at least two."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $n$ 和整数 $r\\ge 2$，使正六边形 $\\operatorname{hex}(n)$ 可以剖分成 $r$ 块面积相等、两两不全等的凸多连三角形？请构造一个这样的剖分，或证明对所有 $n\\ge 1$ 都不存在这样的剖分。",
+          "title": "索菲·托伊伯-阿尔普完美剖分是否存在？",
+          "value": "此题研究三角格正六边形能否剖分成面积完全相等且两两不全等的凸多连三角形。边长可以取任意正整数，块数可以取任意至少为二的有限整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Section Ten, Question Ten dot One, page thirty-four.",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán posed the existence question and invited either a construction or an impossibility proof. The admissible partitions and perfection are defined in Definition One dot One on page two.",
+        "revision": "99aab67b39be5cbde4007949a473829979c67776",
+        "sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9"
+      },
+      "state": "preparing",
+      "target_digest": "73f84570c3f38a98d4dfeee43a6405f3e716e12b0a8c43d55f3e48e078ce691a"
+    }
+  }
 }
