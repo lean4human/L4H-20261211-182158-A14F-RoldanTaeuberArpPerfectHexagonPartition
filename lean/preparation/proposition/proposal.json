@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the triangular lattice with unit edge length. Its lattice lines in the three edge directions divide the plane into unit triangles.",
+      "id": "lattice_cells",
+      "lean_fragment": "  let triangle (cell : ℤ × ℤ × Bool) : Set (ℝ × ℝ) :=\n    let x : ℝ := (cell.1 : ℝ)\n    let y : ℝ := (cell.2.1 : ℝ)\n    if cell.2.2 = true then\n      {p | x ≤ p.1 ∧ y ≤ p.2 ∧ p.1 + p.2 ≤ x + y + 1}\n    else\n      {p | p.1 ≤ x + 1 ∧ p.2 ≤ y + 1 ∧ x + y + 1 ≤ p.1 + p.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The regular hexagon $\\operatorname{hex}(n)$ has side length $n$ and its sides lie on lattice lines.",
+      "id": "regular_hexagon",
+      "lean_fragment": "  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex polyiamond is a nonempty convex polygon formed by a union of whole unit triangles.",
+      "id": "convex_pieces",
+      "lean_fragment": "    (∀ A ∈ pieces, A.Nonempty ∧ Convex ℝ (region A)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors and their union is the entire hexagon.",
+      "id": "partition_coverage",
+      "lean_fragment": "    (∀ p : ℝ × ℝ, p ∈ hexagon n ↔ ∃ A ∈ pieces, p ∈ region A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors and their union is the entire hexagon.",
+      "id": "disjoint_interiors",
+      "lean_fragment": "    (∀ A ∈ pieces, ∀ B ∈ pieces, A ≠ B →\n      Disjoint A B ∧ A.card = B.card ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise noncongruent convex polyiamonds of equal area",
+      "id": "equal_area",
+      "lean_fragment": "    (∀ A ∈ pieces, ∀ B ∈ pieces, A ≠ B →\n      Disjoint A B ∧ A.card = B.card ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two pieces are congruent if a Euclidean plane isometry maps one onto the other. Isometries that reverse orientation are included.",
+      "id": "plane_congruence",
+      "lean_fragment": "      ¬ (∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n        (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        (∀ p : ℝ × ℝ, p ∈ region A ↔ f p ∈ region B)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $n$ such that the regular hexagon $\\operatorname{hex}(n)$ can be partitioned into $r$ pairwise noncongruent convex polyiamonds of equal area for some integer $r\\ge 2$? Give such a partition or prove that no such partition exists for any $n\\ge 1$.",
+      "id": "existence_and_direction",
+      "lean_fragment": "  ∃ (n : ℕ) (pieces : Finset (Finset (ℤ × ℤ × Bool))),\n    1 ≤ n ∧\n    2 ≤ pieces.card ∧\n    (∀ A ∈ pieces, A.Nonempty ∧ Convex ℝ (region A)) ∧\n    (∀ p : ℝ × ℝ, p ∈ hexagon n ↔ ∃ A ∈ pieces, p ∈ region A) ∧\n    (∀ A ∈ pieces, ∀ B ∈ pieces, A ≠ B →\n      Disjoint A B ∧ A.card = B.card ∧\n      ¬ (∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n        (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        (∀ p : ℝ × ℝ, p ∈ region A ↔ f p ∈ region B)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99aab67b39be5cbde4007949a473829979c67776",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses whole lattice triangles, counts them as units of area, and expresses exact coverage, disjoint interiors and pairwise noncongruence. It records the existence question with the side length and the number of pieces both free to vary.",
+      "credit": "Érika Roldán posed Question Ten dot One in Section Ten of the first arXiv version dated December eighth, two thousand twenty-six. Her Definition One dot One gives perfection, her Corollary Seven dot Five establishes a lower bound of five pieces, and her Observation Eight dot One reports a search through side length thirty-eight.",
+      "motivation": "Roldán asks whether a regular hexagon on the triangular lattice can be cut into convex pieces of exactly equal area when every pair of pieces has different shapes up to Euclidean congruence.",
+      "statement": "Does there exist a positive integer $n$ such that the regular hexagon $\\operatorname{hex}(n)$ can be partitioned into $r$ pairwise noncongruent convex polyiamonds of equal area for some integer $r\\ge 2$? Give such a partition or prove that no such partition exists for any $n\\ge 1$.",
+      "title": "Does a perfect Sophie Taeuber-Arp partition exist?"
+    },
+    "zh": {
+      "contribution": "形式化以完整单位格三角形组成每一块，以格三角形的数量计面积，并表达恰好覆盖、内部两两不交和任意两块不全等。边长和块数都在原提问指定的范围内自由选取。",
+      "credit": "埃丽卡·罗尔丹在二〇二六年十二月八日发布的预印本第一版第十节提出问题十点一。她在定义一点一界定完美剖分，在推论七点五证明块数至少为五，并在观察八点一报告了边长不超过三十八的穷举结果。",
+      "motivation": "罗尔丹询问三角格上的正六边形能否剖分成面积完全相等的凸多连三角形，同时要求任意两块都无法通过欧氏平面等距变换重合。",
+      "statement": "是否存在正整数 $n$ 和整数 $r\\ge 2$，使正六边形 $\\operatorname{hex}(n)$ 可以剖分成 $r$ 块面积相等、两两不全等的凸多连三角形？请构造一个这样的剖分，或证明对所有 $n\\ge 1$ 都不存在这样的剖分。",
+      "title": "索菲·托伊伯-阿尔普完美剖分是否存在？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182158-A14F-RoldanTaeuberArpPerfectHexagonPartition",
+  "review_scope": {
+    "boundary_cases": "Side length one and a piece count of two are in the quantified domain. Closed cells may share boundary points between pieces. Reflections are among the isometries used to test congruence.",
+    "correspondence": {
+      "conclusion": "The target asserts the existence of one admissible equal-area partition. Proving its negation excludes every positive integer side length and every admissible number of pieces.",
+      "correspondence": "A basis of unit vectors forming an angle of sixty degrees identifies the axial lattice with the paper’s lattice. The three axial strips give the regular hexagon and the distance polynomial is the Euclidean squared norm in this basis.",
+      "definitions": "Whole closed lattice triangles are represented by two integer coordinates and an orientation. A piece is their nonempty convex union. Areas count cells, and congruence is defined using all Euclidean plane isometries.",
+      "hypotheses": "A candidate has positive integer side length and at least two pieces. The pieces cover the hexagon exactly, meet only along their boundaries when they meet, have equal area, and are pairwise noncongruent.",
+      "reviewer": "site-review-_f8gxvFa8EE6JnNFDM1Jo0_HukgA0ZLP0BXMMMMHjVA",
+      "scope": "Question Ten dot One carries no prescribed side length or prescribed piece count. The three-piece minimum of Conjecture Six dot Three and the bounds in Corollary Seven dot Five and Observation Eight dot One have their own ranges.",
+      "source_statement": "On page thirty-four, Érika Roldán asks in Question Ten dot One whether a perfect partition exists at some side length, and requests either a construction or a proof of impossibility. Page two supplies the definitions."
+    },
+    "dependencies": "Definition One dot One and its preceding paragraph introduce the geometric objects and area convention. The Lean declaration defines its geometry locally after importing Mathlib. The source’s lower bound and computation are contextual evidence.",
+    "domains": "Side length is a positive natural number, cells have integer coordinates and one of two orientations, regions lie in the real plane, and pieces and partitions are finite sets.",
+    "nonvacuity": "A candidate must contain at least two nonempty pieces and cover a positive-size hexagon point by point. The pairwise conditions apply to distinct members of the finite family.",
+    "preparer": "site-publication-99aab67b39be5cbde4007949a473829979c67776",
+    "reviewer": "site-review-_f8gxvFa8EE6JnNFDM1Jo0_HukgA0ZLP0BXMMMMHjVA",
+    "source_sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9",
+    "target_digest": "73f84570c3f38a98d4dfeee43a6405f3e716e12b0a8c43d55f3e48e078ce691a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Section Ten, Question Ten dot One, page thirty-four.",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed the existence question and invited either a construction or an impossibility proof. The admissible partitions and perfection are defined in Definition One dot One on page two.",
+    "revision": "99aab67b39be5cbde4007949a473829979c67776",
+    "sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9"
+  },
+  "source_digest": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9",
+  "sources": {
+    "README.md": {
+      "sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let triangle (cell : ℤ × ℤ × Bool) : Set (ℝ × ℝ) :=\n    let x : ℝ := (cell.1 : ℝ)\n    let y : ℝ := (cell.2.1 : ℝ)\n    if cell.2.2 = true then\n      {p | x ≤ p.1 ∧ y ≤ p.2 ∧ p.1 + p.2 ≤ x + y + 1}\n    else\n      {p | p.1 ≤ x + 1 ∧ p.2 ≤ y + 1 ∧ x + y + 1 ≤ p.1 + p.2}\n  let region (piece : Finset (ℤ × ℤ × Bool)) : Set (ℝ × ℝ) :=\n    {p | ∃ cell ∈ piece, p ∈ triangle cell}\n  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n  let squaredDistance (p q : ℝ × ℝ) : ℝ :=\n    let dx := p.1 - q.1\n    let dy := p.2 - q.2\n    dx ^ 2 + dx * dy + dy ^ 2\n  ∃ (n : ℕ) (pieces : Finset (Finset (ℤ × ℤ × Bool))),\n    1 ≤ n ∧\n    2 ≤ pieces.card ∧\n    (∀ A ∈ pieces, A.Nonempty ∧ Convex ℝ (region A)) ∧\n    (∀ p : ℝ × ℝ, p ∈ hexagon n ↔ ∃ A ∈ pieces, p ∈ region A) ∧\n    (∀ A ∈ pieces, ∀ B ∈ pieces, A ≠ B →\n      Disjoint A B ∧ A.card = B.card ∧\n      ¬ (∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n        (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        (∀ p : ℝ × ℝ, p ∈ region A ↔ f p ∈ region B)))\n",
+    "state": "preparing",
+    "target_digest": "73f84570c3f38a98d4dfeee43a6405f3e716e12b0a8c43d55f3e48e078ce691a"
+  },
+  "target_id": "proposition"
+}

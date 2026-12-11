@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weak inequalities keep the edges and vertices of each triangle and permit adjacent closed cells to meet.",
+      "clause": "lattice_cells",
+      "conclusion": "Under the axial coordinate map, these elementary triangles are exactly the whole unit triangles of the paper.",
+      "definitions": "In a unit axial parallelogram, the line on which the sum of the coordinates is increased by one cuts out its two elementary triangles.",
+      "dependencies": "The coordinate map sends the axial basis vectors to two unit vectors meeting at sixty degrees.",
+      "hypotheses": "The three families of grid lines fix the first coordinate, fix the second coordinate, or fix their sum at an integer value.",
+      "nonvacuity": "Each orientation has three distinct vertices and a nonempty two-dimensional interior in the real plane.",
+      "quantifiers": "At every integer pair, the Boolean index ranges over both orientations of elementary triangles.",
+      "scope_and_credit": "The construction implements the lattice directions and unit triangles described by Roldán on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities retain the entire perimeter, and side length one already gives six elementary triangles.",
+      "clause": "regular_hexagon",
+      "conclusion": "In the sixty-degree basis, successive vertices differ by the chosen length along a unit lattice direction, giving the regular hexagon in the paper.",
+      "definitions": "The six axial vertices in cyclic order are the positive first-axis vertex, the positive second-axis vertex, the upper left vertex, the negative first-axis vertex, the negative second-axis vertex and the lower right vertex.",
+      "dependencies": "Translation by a lattice vertex moves the center to the origin and preserves every condition of the partition.",
+      "hypotheses": "The three pairs of inequalities bound the two axial coordinates and their sum by the selected side length in absolute value.",
+      "nonvacuity": "Every permitted side length yields six distinct vertices and a region with nonempty interior.",
+      "quantifiers": "The predicate is applied to the existentially chosen natural side length, which the target requires to be at least one.",
+      "scope_and_credit": "This is the regular hexagon of side length specified in the paragraph before Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single cell qualifies as convex and has positive area. The nonemptiness condition excludes the empty cell set.",
+      "clause": "convex_pieces",
+      "conclusion": "A nonempty convex union of finitely many closed triangles is the convex hull of their vertices and has nonempty interior, so it is a convex polygon.",
+      "definitions": "The region of a finite cell set consists of the points lying in at least one of its selected closed unit triangles.",
+      "dependencies": "The piece condition uses the locally defined cell union and real-plane convexity from Mathlib.",
+      "hypotheses": "Each piece contains at least one whole triangle and its union is convex with respect to the real scalar field.",
+      "nonvacuity": "Convexity permits a single triangle and places no additional restriction on a piece’s number of sides.",
+      "quantifiers": "Every member of the finite partition family must pass both the nonemptiness and the convexity checks.",
+      "scope_and_credit": "Roldán’s convex polyiamond definition on page two uses a convex polygon built from whole unit triangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes the outer perimeter and all internal seams, which belong to the closed regions.",
+      "clause": "partition_coverage",
+      "conclusion": "The two directions of the pointwise equivalence require that every hexagon point is covered and that no piece extends beyond the hexagon.",
+      "definitions": "A piece region is the union of its selected unit triangles, and the outer existential membership takes their union across pieces.",
+      "dependencies": "The two sides of the equivalence refer to the locally defined closed hexagon and the locally defined piece regions.",
+      "hypotheses": "Each witnessing piece belongs to the same finite family that satisfies convexity, disjointness and the other pairwise constraints.",
+      "nonvacuity": "Since the chosen hexagon has nonempty interior, exact coverage requires pieces that actually occupy the hexagon.",
+      "quantifiers": "For every real-plane point, membership in the hexagon is equivalent to membership in the region of some selected piece.",
+      "scope_and_credit": "Roldán’s partition definition on page two requires the union of the pieces to be the entire hexagon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different cells may touch along edges and at vertices, so the target permits closed pieces to share such boundaries.",
+      "clause": "disjoint_interiors",
+      "conclusion": "Any common interior would contain an open ball with a point off the lattice lines, forcing both pieces to contain that point’s cell. Thus cell disjointness is equivalent to disjoint interiors.",
+      "definitions": "Sharing a whole cell gives a common open triangle interior, and each point away from the lattice lines belongs to a unique unit cell.",
+      "dependencies": "The equivalence uses the common lattice cell decomposition and the density of points off its lines.",
+      "hypotheses": "The regions are finite unions of closed whole cells from the same triangular lattice.",
+      "nonvacuity": "At least two distinct pieces are required, so there is a pair to which the interior condition applies.",
+      "quantifiers": "The disjointness of cell sets is imposed for every pair of distinct elements of the partition family.",
+      "scope_and_credit": "This clause expresses the interior disjointness criterion in Roldán’s partition definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal-area pieces can each consist of a single unit triangle as far as area is concerned. The separate isometry clause enforces noncongruence.",
+      "clause": "equal_area",
+      "conclusion": "The equality of cardinalities across all distinct pieces imposes exact zero defect, as required for perfection.",
+      "definitions": "The page-two area convention counts unit cells. The smallest and largest counts of the finite family therefore differ by zero exactly when all counts agree.",
+      "dependencies": "Each elementary triangle has the same Euclidean area, so counting cells yields the source’s chosen area unit.",
+      "hypotheses": "Each piece contains at least one cell, and the family contains at least two pieces.",
+      "nonvacuity": "Finite nonempty pieces have positive integer area, and the required family has a smallest and a largest piece area.",
+      "quantifiers": "For every pair of distinct selected pieces, the two finite cell counts are equal.",
+      "scope_and_credit": "Area as cell count and perfection as zero defect come from the pre-definition paragraph and Definition One dot One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientations of plane isometries are included. The test sees piece boundaries as part of the regions.",
+      "clause": "plane_congruence",
+      "conclusion": "Because Euclidean distances are nonnegative, preserving squared distance is equivalent to preserving distance. The negated witness gives the source’s pairwise noncongruence.",
+      "definitions": "The squared-distance form is the Euclidean squared norm in the axial basis, since the scalar product of its two unit vectors is one half.",
+      "dependencies": "Conjugation by the linear coordinate map exchanges the axial distance-preserving bijections with ordinary Euclidean plane isometries.",
+      "hypotheses": "The membership equivalence, together with the plane bijection, forces the image of the full first closed region to equal the full second closed region.",
+      "nonvacuity": "The identity is a distance-preserving bijection, while translations, rotations and reflections can also witness congruence when they carry one region onto another.",
+      "quantifiers": "For each distinct pair of selected pieces the target excludes every plane bijection that preserves squared distance between all pairs of points and carries the entire first region onto the second.",
+      "scope_and_credit": "Roldán defines congruence by a plane isometry on page two and uses pairwise noncongruence in Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original domain includes side length one and counts of two, three and four. The paper obtains exclusions separately through its theory and search.",
+      "clause": "existence_and_direction",
+      "conclusion": "A witness proves the existence proposition. An impossibility proof must establish its negation, ruling out every allowed size and family.",
+      "definitions": "A perfect partition combines whole nonempty convex pieces, exact coverage, disjoint interiors, equal cell counts and pairwise noncongruence.",
+      "dependencies": "The proposition uses the local triangle, region, hexagon and squared distance definitions. It does not assume the results of the finite search or the partial piece-count theorem.",
+      "hypotheses": "The positive side length, minimum family cardinality and all geometric conditions occur together under the same two existential quantifiers.",
+      "nonvacuity": "The lower bound on the number of pieces and the exact coverage condition force a proposed witness to be a genuine dissection.",
+      "quantifiers": "The target asks for one natural side length of at least one and one finite family whose cardinality is at least two. The cardinality supplies the integer piece count.",
+      "scope_and_credit": "Érika Roldán posed the open challenge in Question Ten dot One. The uniform three-piece minimum of Conjecture Six dot Three answers a different question of the same paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2104d4c03b4b60ba8132079a96bd476c7696b7811e01b81d0b3b62094a6c474",
+  "repository": "lean4human/L4H-20261211-182158-A14F-RoldanTaeuberArpPerfectHexagonPartition",
+  "reviewer_operation": "site-review-_f8gxvFa8EE6JnNFDM1Jo0_HukgA0ZLP0BXMMMMHjVA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Ten dot One on page thirty-four quantifies an integer side length and asks for a perfect partition or a proof that none exists. Page two fixes the lattice, admissible pieces, partition and area convention, congruence and perfection. The anchored clauses cover those definitions, every condition on the witnesses and both answer directions. The partial exclusions on page twenty-nine and the distinct three-piece minimum remain independent of the truth of this existence proposition.",
+  "source_digest": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9",
+  "target_id": "proposition"
+}

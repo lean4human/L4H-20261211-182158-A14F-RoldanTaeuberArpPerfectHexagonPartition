@@ -24,6 +24,30 @@
           "value": "此题研究三角格正六边形能否剖分成面积完全相等且两两不全等的凸多连三角形。边长可以取任意正整数，块数可以取任意至少为二的有限整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Side length one and a piece count of two are in the quantified domain. Closed cells may share boundary points between pieces. Reflections are among the isometries used to test congruence.",
+        "correspondence": {
+          "conclusion": "The target asserts the existence of one admissible equal-area partition. Proving its negation excludes every positive integer side length and every admissible number of pieces.",
+          "correspondence": "A basis of unit vectors forming an angle of sixty degrees identifies the axial lattice with the paper’s lattice. The three axial strips give the regular hexagon and the distance polynomial is the Euclidean squared norm in this basis.",
+          "definitions": "Whole closed lattice triangles are represented by two integer coordinates and an orientation. A piece is their nonempty convex union. Areas count cells, and congruence is defined using all Euclidean plane isometries.",
+          "hypotheses": "A candidate has positive integer side length and at least two pieces. The pieces cover the hexagon exactly, meet only along their boundaries when they meet, have equal area, and are pairwise noncongruent.",
+          "reviewer": "site-review-_f8gxvFa8EE6JnNFDM1Jo0_HukgA0ZLP0BXMMMMHjVA",
+          "scope": "Question Ten dot One carries no prescribed side length or prescribed piece count. The three-piece minimum of Conjecture Six dot Three and the bounds in Corollary Seven dot Five and Observation Eight dot One have their own ranges.",
+          "source_statement": "On page thirty-four, Érika Roldán asks in Question Ten dot One whether a perfect partition exists at some side length, and requests either a construction or a proof of impossibility. Page two supplies the definitions."
+        },
+        "dependencies": "Definition One dot One and its preceding paragraph introduce the geometric objects and area convention. The Lean declaration defines its geometry locally after importing Mathlib. The source’s lower bound and computation are contextual evidence.",
+        "domains": "Side length is a positive natural number, cells have integer coordinates and one of two orientations, regions lie in the real plane, and pieces and partitions are finite sets.",
+        "evidence": {
+          "audit_sha256": "91fc0ff6af91370a10523923977956f08efd160087436e2fa6b10392ba42de6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2104d4c03b4b60ba8132079a96bd476c7696b7811e01b81d0b3b62094a6c474"
+        },
+        "nonvacuity": "A candidate must contain at least two nonempty pieces and cover a positive-size hexagon point by point. The pairwise conditions apply to distinct members of the finite family.",
+        "preparer": "site-publication-99aab67b39be5cbde4007949a473829979c67776",
+        "reviewer": "site-review-_f8gxvFa8EE6JnNFDM1Jo0_HukgA0ZLP0BXMMMMHjVA",
+        "source_sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9",
+        "target_digest": "73f84570c3f38a98d4dfeee43a6405f3e716e12b0a8c43d55f3e48e078ce691a"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "99aab67b39be5cbde4007949a473829979c67776",
         "sha256": "09365d21c128a62b884c4e649bf16e2a95619cf89b313ad59047ee35ff0595a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73f84570c3f38a98d4dfeee43a6405f3e716e12b0a8c43d55f3e48e078ce691a"
     }
   }
